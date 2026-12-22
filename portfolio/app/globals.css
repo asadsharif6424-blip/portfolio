@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@theme {
+  --color-bg: #080b14; --color-bg2: #101625; --color-blue: #60a5fa; --color-violet: #8b5cf6;
+  --color-cyan: #22d3ee; --color-ink: #f8fafc; --color-muted: #94a3b8;
+}
+html { scroll-behavior: smooth; background: var(--color-bg); color: var(--color-ink); }
+body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: hidden;
+  background: radial-gradient(60rem 40rem at 10% -10%, #60a5fa1c, transparent), radial-gradient(50rem 40rem at 100% 20%, #8b5cf61c, transparent); }
+.glass { background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.09); border-radius: 1.25rem; backdrop-filter: blur(14px); }
+.lift { transition: transform .25s, border-color .25s; } .lift:hover { transform: translateY(-4px); border-color: #60a5fa66; }
+.grad { background: linear-gradient(90deg, #60a5fa, #8b5cf6, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.field { width: 100%; background: #0d1220; border: 1px solid #ffffff1f; border-radius: .75rem; padding: .7rem .9rem; }
+:focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 2px; }
+.orb { position: relative; width: min(20rem, 70vw); aspect-ratio: 1; perspective: 800px; transform-style: preserve-3d; }
+.orb i { position: absolute; inset: 0; border: 1px solid #60a5fa55; border-radius: 50%; transform: rotateX(70deg) rotateY(15deg); animation: orbit 16s linear infinite; }
+.orb i:nth-child(2) { transform: rotateX(70deg) rotateY(75deg); border-color: #8b5cf677; animation-duration: 22s; animation-delay: -7s; }
+.orb i:nth-child(3) { transform: rotateX(70deg) rotateY(135deg); border-color: #22d3ee66; animation-duration: 28s; animation-delay: -13s; }
+.orb b { position: absolute; inset: 32%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #22d3ee, #8b5cf6 55%, #101625); box-shadow: 0 0 60px #8b5cf666; }
+@keyframes orbit { from { transform: rotateX(70deg) rotateY(15deg) rotateZ(0); } to { transform: rotateX(70deg) rotateY(375deg) rotateZ(360deg); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
